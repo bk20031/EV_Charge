@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Locations Map</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+  
+    <style>
+        #map {
+            height: 500px;
+            width: 100%;
+        }
+        .search-container {
+            position: absolute;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1000;
+            background: white;
+            padding: 10px;
+            border-radius: 5px;
+            box-shadow: 0 0 5px rgba(0, 0, 0, 0.3);
+        }
+        .custom-marker i {
+            font-size: 24px;
+            color: red;
+        }
+        .location-button {
+            position: absolute;
+            left: 70%;
+            top: 10px;
+            transform: translateX(-50%);
+            z-index: 1000;
+            background: #007bff;
+            color: white;
+            padding: 10px;
+            border-radius: 5px;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <h1>User Locations</h1>
+
+    <div class="search-container">
+        <input type="text" id="search" placeholder="Search for a location..." />
+        <button id="search-button">Search</button>
+    </div>
+
+    <button class="location-button" id="current-location-button">Get Current Location</button>
+
+    <div id="map"></div>
+
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+    <script>
+        var circle;
+        var userLocationMarker;
+
+        var map = L.map('map').setView([20.5937, 78.9629], 5); 
+
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            maxZoom: 19,
+            attribution: '© OpenStreetMap contributors'
+        }).addTo(map);
+
+        function createCustomIcon(iconClass) {
+            return L.divIcon({
+                html: `<i class="${iconClass}"></i>`,
+                className: 'custom-marker',
+                iconSize: [30, 42],
+                iconAnchor: [15, 42]
+            });
+        }
+
+        var userMarkers = [];
+        
+        {% for user in users %}
+            var googleMapsLink = `https://wa.me/+91{{user.station_ph1}}?text=`;
+            var marker = L.marker([{{ user.location_lat }}, {{ user.location_long}}], {
+                icon: createCustomIcon('fas fa-charging-station')
+            }).bindPopup(`
+                <b>{{ user.company_name }}</b><br>
+                <a href="${googleMapsLink}" target="_blank"> chat on whatsapp</a>
+            `);
+
+            userMarkers.push({
+                name: '{{ user.company_name }}',
+                description: '{{ user.description }}',
+                lat: {{ user.location_lat }},
+                log: {{ user.location_long }},
+                marker: marker
+            });
+        {% endfor %}
+
+        // Function to perform text-to-speech
+        function speakText(text) {
+            var utterance = new SpeechSynthesisUtterance(text);
+            speechSynthesis.speak(utterance);
+        }
+        function calculateDistance(lat1, lon1, lat2, lon2) {
+            const R = 6371;
+            const dLat = (lat2 - lat1) * Math.PI / 180;
+            const dLon = (lon2 - lon1) * Math.PI / 180;
+            const a = 
+                Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+                Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) * 
+                Math.sin(dLon / 2) * Math.sin(dLon / 2);
+            const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+            return R * c;
+        }
+
+        document.getElementById('current-location-button').addEventListener('click', function() {
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(function(position) {
+                    var userLat = position.coords.latitude;
+                    var userLon = position.coords.longitude;
+
+                    map.setView([userLat, userLon], 12);
+
+                    if (circle) {
+                        map.removeLayer(circle);
+                    }
+
+                    circle = L.circle(
+                        [userLat, userLon],
+                        { color: "#3388ff", fillColor: "#3388ff", fillOpacity: 0.4, radius: 5000 }
+                    ).addTo(map);
+
+                    if (userLocationMarker) {
+                        map.removeLayer(userLocationMarker);
+                    }
+
+                    userLocationMarker = L.marker([userLat, userLon]).addTo(map)
+                        .bindPopup("<b>You are here!</b>").openPopup();
+
+                    userMarkers.forEach(function(user) {
+                        map.removeLayer(user.marker);
+                    });
+
+                    userMarkers.forEach(function(user) {
+                        var distance = calculateDistance(userLat, userLon, user.lat, user.log);
+                        if (distance <= 5) {
+                            user.marker.addTo(map);
+                        }
+                    });
+                }, function(error) {
+                    alert("Geolocation error: " + error.message);
+                });
+            } else {
+                alert("Geolocation is not supported by this browser.");
+            }
+        });
+
+        document.getElementById('search-button').addEventListener('click', function() {
+            var query = document.getElementById('search').value;
+            var url = 'https://nominatim.openstreetmap.org/search?format=json&q=' + encodeURIComponent(query);
+            
+            fetch(url)
+                .then(response => response.json())
+                .then(data => {
+                    if (data.length > 0) {
+                        var result = data[0];
+                        var searchLat = result.lat;
+                        var searchLon = result.lon;
+
+                        map.setView([searchLat, searchLon], 12);
+
+                        if (circle) {
+                            map.removeLayer(circle);
+                        }
+
+                        circle = L.circle(
+                            [searchLat, searchLon],
+                            { color: "#3388ff", fillColor: "#3388ff", fillOpacity: 0.4, radius: 5000 }
+                        ).addTo(map);
+
+                        userMarkers.forEach(user => map.removeLayer(user.marker));
+
+                        if (userLocationMarker) {
+                            map.removeLayer(userLocationMarker);
+                        }
+
+                        userMarkers.forEach(user => {
+                            var distance = calculateDistance(searchLat, searchLon, user.lat, user.log);
+                            if (distance <= 5) {
+                                user.marker.addTo(map);
+                                // Add click event for text-to-speech
+                                user.marker.on('click', function() {
+                                    speakText(user.description); // Call the speak function
+                                });
+                            }
+                            
+                        });
+                    } else {
+                        alert('Location not found. Try again.');
+                    }
+                })
+                .catch(error => console.error('Error:', error));
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,124 @@
+
+/* General Styles */
+html, body {
+    height: 100%;
+    margin: 0;
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #101110, #080808); /* Light gradient background */
+    animation: fadeInBackground 1.5s ease-in-out; /* Fade-in animation for background */
+    display: flex;
+    flex-direction: column;
+}
+
+/* Navbar */
+nav {
+    flex-shrink: 0; /* Ensure navbar stays at the top */
+}
+
+/* Main Content */
+.main-container {
+    flex: 1; /* Take up remaining space */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.login-container {
+    background: #abe4b5;
+    border-radius: 10px;
+    padding: 30px;
+    box-shadow: 0 8px 20px rgba(171, 244, 166, 0.2); /* Subtle shadow */
+    max-width: 400px;
+    width: 100%;
+    animation: zoomIn 1s ease-in-out; /* Zoom-in animation for the form */
+}
+
+.login-icon {
+    font-size: 50px;
+    color: #0078D4; /* Formal blue */
+    text-align: center;
+    margin-bottom: 20px;
+    animation: fadeInIcon 1.5s ease-in-out; /* Fade-in animation for the icon */
+}
+
+.form-floating input {
+    border-radius: 5px;
+    border: 1px solid #ddd;
+    transition: box-shadow 0.3s ease; /* Smooth focus effect */
+}
+
+.form-floating input:focus {
+    box-shadow: 0 0 8px rgba(0, 120, 212, 0.5); /* Blue glow on focus */
+    border-color: #0078D4; /* Blue border on focus */
+}
+
+.btn-primary {
+    background: #32CD32; /* Formal green */
+    border: none;
+    color: #fff;
+    padding: 10px 15px;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+    background: #2cb303; /* Darker green */
+    transform: scale(1.05); /* Slight zoom effect */
+}
+
+.login-footer {
+    text-align: center;
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+.login-footer a {
+    color: #0078D4;
+    text-decoration: none;
+}
+
+.login-footer a:hover {
+    text-decoration: underline;
+}
+
+/* Footer */
+footer {
+    background: #333;
+    color: #fff;
+    text-align: center;
+    padding: 10px 0;
+    flex-shrink: 0; /* Ensure footer stays at the bottom */
+}
+
+/* Animations */
+@keyframes fadeInBackground {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes zoomIn {
+    from {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes fadeInIcon {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

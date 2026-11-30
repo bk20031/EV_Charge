@@ -1,0 +1,88 @@
+
+<style>
+  .navbar {
+    background-color: #0e2270; /* Dark background */
+    color: #f4f4f4; /* Light text */
+    padding: 10px 20px;
+  }
+
+  .profile-pic {
+    border-radius: 50%;
+    height: 70px;
+    width: 70px;
+    object-fit: cover;
+    border: 2px solid #50C878; /* Green border for profile picture */
+    margin-right: 10px;
+     
+  }
+
+  .vendor-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .vendor-name {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #50C878; /* Light green text */
+  }
+
+  .navbar-toggler {
+    border: none;
+  }
+
+  .navbar-toggler-icon {
+    background-color: #1d8706; /* Light color for toggler icon */
+  }
+</style>
+
+  <nav class="navbar navbar-dark fixed-top">
+    <div class="container-fluid">
+      <!-- Vendor Info (Name and Profile Picture) -->
+      <div class="vendor-info">
+        <img src="/media/{{ Vendor_key.profilepic }}" class="profile-pic" alt="Vendor Picture">  
+         <span class="vendor-name">Hello, {{ Vendor_key.name }} ,</span> 
+         <span class="vendor-name">{{ Vendor_key.city }}</span> 
+      </div>
+
+      <!-- Navbar Toggler -->
+      <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasDarkNavbar"
+        aria-controls="offcanvasDarkNavbar">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <!-- Offcanvas Sidebar -->
+      <div class="offcanvas offcanvas-end text-bg-dark" tabindex="-1" id="offcanvasDarkNavbar"
+        aria-labelledby="offcanvasDarkNavbarLabel">
+        <div class="offcanvas-header">
+          <h5 class="offcanvas-title" id="offcanvasDarkNavbarLabel">Menu</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body">
+          <!-- Navbar Links -->
+          <ul class="navbar-nav justify-content-end flex-grow-1 pe-3">
+            <li class="nav-item">
+              <a class="nav-link active" aria-current="page" href="#">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link active" aria-current="page" href="/vendor_editprofile/">Edit Profile</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link active" aria-current="page" href="/vendor_chargingstationtemp/">My Charging Station</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link active" aria-current="page" href="/vendor_ChargingStation/">register your station</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link active" aria-current="page" href="/vendor_addlocation/">add location</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link active" aria-current="page" href="/vendor_logout/">Logout</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </nav>
+

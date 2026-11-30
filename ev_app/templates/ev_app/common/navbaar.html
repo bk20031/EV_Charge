@@ -1,0 +1,140 @@
+{% load static %}
+<style>
+  /* Navbar Styling */
+  .navbar {
+    background-color: #034475; /* Blue background */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* Subtle shadow for a modern look */
+    padding: 10px 20px; /* Compact padding */
+  }
+
+  .navbar-brand {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #50C878; /* Green text for the project name */
+    font-family: 'Times New Roman', Times, serif;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .nav-link {
+    color: #ffffff; /* White text for links */
+    font-size: 1.1rem;
+    font-family: 'Arial', sans-serif;
+    transition: color 0.3s ease;
+  }
+
+  .nav-link:hover {
+    color: #50C878; /* Light green on hover */
+  }
+
+  .dropdown-menu {
+    background-color: #ffffff; /* White background for dropdown */
+    border: none;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* Subtle shadow for dropdown */
+  }
+
+  .dropdown-item {
+    color: #333; /* Dark gray text for dropdown items */
+    font-size: 1rem;
+  }
+
+  .dropdown-item:hover {
+    background-color: #50C878; /* Light green background on hover */
+    color: #ffffff; /* White text on hover */
+  }
+
+  .navbar-toggler {
+    border: none;
+  }
+
+  .navbar-toggler-icon {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cpath stroke='rgba%280, 0, 0, 0.5%29' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3E%3C/svg%3E");
+  }
+
+  /* Prevent content overlap with fixed navbar */
+  body {
+    padding-top: 70px; /* Adjust this value based on the height of your navbar */
+  }
+
+  /* Responsive Design */
+  @media (max-width: 768px) {
+    .navbar-brand {
+      font-size: 1.2rem; /* Smaller font size for brand name */
+    }
+
+    .nav-link {
+      font-size: 1rem; /* Adjust font size for smaller screens */
+    }
+
+    .dropdown-item {
+      font-size: 0.9rem; /* Adjust dropdown item font size */
+    }
+  }
+
+  @media (max-width: 576px) {
+    .navbar-brand {
+      font-size: 1rem; /* Further reduce font size for very small screens */
+    }
+
+    .nav-link {
+      font-size: 0.9rem; /* Smaller font size for links */
+    }
+  }
+</style>
+
+<nav class="navbar navbar-expand-lg fixed-top">
+  <div class="container-fluid">
+    <!-- Toggler for Mobile View -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
+      aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Navbar Links -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <!-- Home Link -->
+        <li class="nav-item">
+          <a class="nav-link active" aria-current="page" href="/" style="color: #ffffff;">
+            <i class="fas fa-home"></i> Home
+          </a>
+        </li>
+
+        <!-- Contact Us -->
+        <li class="nav-item">
+          <a class="nav-link" href="/contact_us/">Contact Us</a>
+        </li>
+
+        <!-- About Us -->
+        <li class="nav-item">
+          <a class="nav-link" href="/about_us/">About Us</a>
+        </li>
+
+        <!-- Registration Dropdown -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            Registration
+          </a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="/u.registration/">User</a></li>
+            <li><a class="dropdown-item" href="/vendor_regis/">Vendor</a></li>
+          </ul>
+        </li>
+
+        <!-- Login Dropdown -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            Login
+          </a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="/login/">User</a></li>
+            <li><a class="dropdown-item" href="/vendor_login/">Vendor</a></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Project Name (Brand Name) -->
+    <a class="navbar-brand ms-auto" href="#">EV Charge Connect</a>
+  </div>
+</nav>
